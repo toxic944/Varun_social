@@ -1,47 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VARUN SOCIAL</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#090914;color:white;font-family:Arial;padding-bottom:75px}
-header{padding:18px;background:#151528;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-h2{margin:0;color:#c36aff}
-button{cursor:pointer;border:0}
-header button{background:none;color:white;font-size:25px}
-main{max-width:600px;margin:auto;padding:15px}
-.stories{display:flex;gap:15px;overflow:auto;padding:15px 0}
-.story{text-align:center;min-width:65px;color:#aaa;font-size:12px}
-.circle{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff3ca6,#8b43ff);display:grid;place-items:center;font-size:23px;margin:auto auto 5px}
-.profile{background:#19192c;padding:18px;border-radius:15px;display:flex;gap:15px;align-items:center}
+*{box-sizing:border-box}body{margin:0;background:#090914;color:#fff;font-family:Arial,sans-serif;padding-bottom:80px}
+header{position:sticky;top:0;z-index:5;background:#151528;padding:16px;display:flex;justify-content:space-between;align-items:center}
+h2{margin:0;color:#c36aff}button{cursor:pointer;border:0}
+header button{background:#29213e;color:#fff;border-radius:12px;padding:8px 16px;font-size:25px}
+main{max-width:600px;margin:auto;padding:15px}.view{display:none}.view.active{display:block}
+.stories{display:flex;gap:14px;overflow:auto;padding:15px 0}.story{text-align:center;min-width:65px;color:#aaa;font-size:12px}
+.circle{width:60px;height:60px;border-radius:50%;background:linear-gradient(45deg,#ff3ca6,#8b43ff);display:grid;place-items:center;font-size:23px;margin:0 auto 5px}
+.profile,.composer{background:#19192c;padding:18px;border-radius:15px;margin:12px 0}.profile{display:flex;gap:15px;align-items:center}
 .avatar{width:65px;height:65px;border-radius:50%;background:#873cff;display:grid;place-items:center;font-size:25px}
-.stats{display:flex;justify-content:space-around;text-align:center;padding:20px}
-.stats b{display:block;font-size:18px}
-.stats span{font-size:12px;color:#aaa}
-.card{background:#19192c;border-radius:15px;margin:15px 0;overflow:hidden}
-.posthead{padding:12px;font-weight:bold}
+.stats{display:flex;justify-content:space-around;text-align:center;padding:20px}.stats b{display:block;font-size:18px}.stats span{font-size:12px;color:#aaa}
+.card{background:#19192c;border-radius:15px;margin:15px 0;overflow:hidden}.posthead{padding:12px;font-weight:bold}
 .postmedia{width:100%;display:block;max-height:500px;object-fit:contain;background:#080810}
-.actions{padding:12px;display:flex;gap:20px}
-.actions button{background:none;color:white;font-size:25px}
-.caption{padding:0 12px 15px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#151528;display:flex;justify-content:space-around;padding:15px}
-nav button{background:none;color:white;font-size:24px}
-.view{display:none}
-.view.active{display:block}
-input,textarea{width:100%;padding:12px;margin:8px 0;background:#25253c;color:white;border:1px solid #444;border-radius:10px}
-.primary{background:linear-gradient(90deg,#853cff,#e33eaa);color:white;padding:13px;border-radius:10px;width:100%;font-size:16px}
+.actions{padding:12px;display:flex;gap:20px}.actions button{background:none;color:white;font-size:25px}
+.caption{padding:0 12px 15px}nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#151528;display:flex;justify-content:space-around;padding:12px}
+nav button{background:#29213e;color:white;font-size:25px;border-radius:12px;padding:6px 17px}
+input,textarea{width:100%;padding:12px;margin:8px 0;background:#25253c;color:white;border:1px solid #555;border-radius:10px}
+.primary{background:linear-gradient(90deg,#853cff,#e33eaa);color:white;padding:14px;border-radius:10px;width:100%;font-size:16px}
+#message{font-size:13px;color:#ffb6e1;min-height:20px}
 </style>
 </head>
 <body>
-
-<header>
-<h2>VARUN SOCIAL</h2>
-<button onclick="show('create')">＋</button>
-</header>
-
+<header><h2>VARUN SOCIAL</h2><button type="button" id="topCreate" aria-label="Create post">＋</button></header>
 <main>
 <section id="home" class="view active">
 <div class="stories">
@@ -50,171 +35,83 @@ input,textarea{width:100%;padding:12px;margin:8px 0;background:#25253c;color:whi
 <div class="story"><div class="circle">🔥</div>Friends</div>
 <div class="story"><div class="circle">✨</div>Social</div>
 </div>
-
-<div class="profile">
-<div class="avatar" id="avatar">V</div>
-<div><b id="username">VARUN SOCIAL</b><p>Welcome to my social world ✨</p></div>
-</div>
-
-<div class="stats">
-<div><b id="count">0</b><span>Posts</span></div>
-<div><b>0</b><span>Followers</span></div>
-<div><b>0</b><span>Following</span></div>
-</div>
-<h3>Your Feed</h3>
-<div id="feed">No posts yet. Create your first post!</div>
+<div class="profile"><div class="avatar">V</div><div><b id="username">VARUN SOCIAL</b><p>Welcome to my social world ✨</p></div></div>
+<div class="stats"><div><b id="count">0</b><span>Posts</span></div><div><b>0</b><span>Followers</span></div><div><b>0</b><span>Following</span></div></div>
+<h3>Your Feed</h3><div id="feed">No posts yet. Create your first post!</div>
 </section>
-
 <section id="create" class="view">
-<h3>Create New Post</h3>
-<input type="file" id="file" accept="image/*,video/*">
+<div class="composer"><h3>Create New Post</h3>
+<label for="file">Choose photo or video</label><input type="file" id="file" accept="image/*,video/*">
 <textarea id="caption" placeholder="Write a caption..."></textarea>
-<button class="primary" onclick="addPost()">Share Post</button>
+<button type="button" class="primary" id="shareBtn">Share Post</button><p id="message"></p></div>
 </section>
-
-<section id="search" class="view">
-<h3>Search Posts</h3>
-<input id="searchbox" placeholder="Search..." oninput="searchPosts()">
-<div id="results"></div>
-</section>
-
-<section id="profile" class="view">
-<h3>My Profile</h3>
-<input id="newname" placeholder="Your name">
-<input id="newphoto" type="file" accept="image/*">
-<button class="primary" onclick="saveProfile()">Save Profile</button>
-</section>
+<section id="search" class="view"><h3>Search Posts</h3><input id="searchbox" placeholder="Search..." ><div id="results"></div></section>
+<section id="profile" class="view"><h3>My Profile</h3><input id="newname" placeholder="Your name"><button type="button" class="primary" id="saveProfile">Save Profile</button></section>
 </main>
-
 <nav>
-<button onclick="show('home')">⌂</button>
-<button onclick="show('search')">⌕</button>
-<button onclick="show('create')">＋</button>
-<button onclick="show('profile')">●</button>
+<button type="button" data-view="home">⌂</button>
+<button type="button" data-view="search">⌕</button>
+<button type="button" data-view="create">＋</button>
+<button type="button" data-view="profile">●</button>
 </nav>
-
 <script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
 let posts=[];
-try{posts=JSON.parse(localStorage.getItem("vs_posts")||"[]")}catch(e){posts=[]}
-
+try{posts=JSON.parse(localStorage.getItem("vs_posts")||"[]");if(!Array.isArray(posts))posts=[];}catch(e){posts=[];}
 function show(id){
-document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
-document.getElementById(id).classList.add("active");
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ const target=$(id);
+ if(target) target.classList.add("active");
+ window.scrollTo(0,0);
 }
-
-function save(){
-localStorage.setItem("vs_posts",JSON.stringify(posts));
-}
-
-function addPost(){
-let file=document.getElementById("file").files[0];
-let caption=document.getElementById("caption").value;
-
-if(!file){
-alert("Please select a photo or video first!");
-return;
-}
-if(file.size>4*1024*1024){
-alert("Choose a file smaller than 4 MB.");
-return;
-}
-
-let reader=new FileReader();
-reader.onload=function(){
-posts.unshift({
-media:reader.result,
-type:file.type.startsWith("video")?"video":"image",
-caption:caption,
-likes:0
+$("topCreate").addEventListener("click",()=>show("create"));
+document.querySelectorAll("nav button[data-view]").forEach(btn=>{
+ btn.addEventListener("click",()=>show(btn.getAttribute("data-view")));
 });
-save();
-render();
-document.getElementById("file").value="";
-document.getElementById("caption").value="";
-show("home");
-};
-reader.readAsDataURL(file);
-}
-
+function save(){try{localStorage.setItem("vs_posts",JSON.stringify(posts));}catch(e){$("message").textContent="Storage full. Please choose a smaller photo.";}}
 function render(){
-document.getElementById("count").innerText=posts.length;
-let feed=document.getElementById("feed");
-if(posts.length===0){
-feed.innerHTML="No posts yet. Create your first post!";
-return;
+ $("count").textContent=posts.length;
+ const feed=$("feed");feed.replaceChildren();
+ if(!posts.length){feed.textContent="No posts yet. Create your first post!";return;}
+ posts.forEach(p=>{
+  const card=document.createElement("article");card.className="card";
+  const head=document.createElement("div");head.className="posthead";head.textContent=$("username").textContent;
+  let media=document.createElement(p.type==="video"?"video":"img");media.className="postmedia";media.src=p.media;
+  if(p.type==="video")media.controls=true;
+  const actions=document.createElement("div");actions.className="actions";
+  const like=document.createElement("button");like.type="button";like.textContent="♡ "+(p.likes||0);
+  like.addEventListener("click",()=>{p.likes=(p.likes||0)+1;save();render();});
+  actions.appendChild(like);
+  const caption=document.createElement("div");caption.className="caption";caption.textContent=p.caption||"";
+  card.append(head,media,actions,caption);feed.appendChild(card);
+ });
 }
-feed.innerHTML="";
-posts.forEach((p,i)=>{
-let card=document.createElement("div");
-card.className="card";
-
-let head=document.createElement("div");
-head.className="posthead";
-head.innerText=document.getElementById("username").innerText;
-
-let media;
-if(p.type==="video"){
-media=document.createElement("video");
-media.controls=true;
-}else{
-media=document.createElement("img");
-}
-media.className="postmedia";
-media.src=p.media;
-
-let actions=document.createElement("div");
-actions.className="actions";
-let like=document.createElement("button");
-like.innerText="♡ "+p.likes;
-like.onclick=()=>{
-p.likes++;
-save();
-render();
-};
-actions.appendChild(like);
-
-let comment=document.createElement("button");
-comment.innerText="💬";
-comment.onclick=()=>alert("Comments feature coming soon!");
-actions.appendChild(comment);
-
-let text=document.createElement("div");
-text.className="caption";
-text.innerText=p.caption;
-
-card.append(head,media,actions,text);
-feed.appendChild(card);
+$("shareBtn").addEventListener("click",()=>{
+ const file=$("file").files[0],caption=$("caption").value.trim();
+ if(!file){$("message").textContent="Pehle Choose photo or video par tap karke file select karo.";return;}
+ if(file.size>3*1024*1024){$("message").textContent="Please 3 MB se chhoti file choose karo.";return;}
+ const reader=new FileReader();
+ reader.onload=()=>{
+  posts.unshift({media:reader.result,type:file.type.startsWith("video")?"video":"image",caption,likes:0});
+  save();render();$("file").value="";$("caption").value="";$("message").textContent="";
+  show("home");
+ };
+ reader.onerror=()=>{$("message").textContent="File read nahi ho payi. Dusri photo try karo.";};
+ reader.readAsDataURL(file);
 });
-}
-
-function searchPosts(){
-let q=document.getElementById("searchbox").value.toLowerCase();
-let found=posts.filter(p=>p.caption.toLowerCase().includes(q));
-document.getElementById("results").innerText=
-found.length+" matching posts found";
-}
-
-function saveProfile(){
-let name=document.getElementById("newname").value;
-if(name)document.getElementById("username").innerText=name;
-let file=document.getElementById("newphoto").files[0];
-if(file){
-let reader=new FileReader();
-reader.onload=()=>{
-document.getElementById("avatar").innerHTML="";
-let img=document.createElement("img");
-img.src=reader.result;
-img.style.width="100%";
-img.style.height="100%";
-img.style.borderRadius="50%";
-document.getElementById("avatar").appendChild(img);
-};
-reader.readAsDataURL(file);
-}
-alert("Profile updated!");
-}
-
+$("searchbox").addEventListener("input",()=>{
+ const q=$("searchbox").value.toLowerCase();
+ const n=posts.filter(p=>(p.caption||"").toLowerCase().includes(q)).length;
+ $("results").textContent=n+" matching posts found";
+});
+$("saveProfile").addEventListener("click",()=>{
+ const name=$("newname").value.trim();if(name)$("username").textContent=name;
+ alert("Profile name updated on this device.");
+});
 render();
+})();
 </script>
 </body>
 </html>
