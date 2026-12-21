@@ -125,5 +125,67 @@ render();
 
   <p id="auth-message"></p>
  </div>
+ 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "YAHAN_APNI_COPIED_API_KEY_DALO",
+  authDomain: "varun-social.firebaseapp.com",
+  projectId: "varun-social",
+  storageBucket: "varun-social.firebasestorage.app",
+  messagingSenderId: "1033082161289",
+  appId: "1:1033082161289:web:53457243831e54dd0fde58"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("auth-message");
+
+document.getElementById("signup").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.innerText = "Account created successfully!";
+  } catch (error) {
+    message.innerText = error.message;
+  }
+};
+
+document.getElementById("login").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.innerText = "Login successful!";
+  } catch (error) {
+    message.innerText = error.message;
+  }
+};
+
+document.getElementById("logout").onclick = async () => {
+  await signOut(auth);
+  message.innerText = "Logged out!";
+};
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    message.innerText = "Logged in: " + user.email;
+  }
+});
+</script>
+
 </body>
 </html>
