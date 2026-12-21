@@ -1,2 +1,167 @@
-VARUN SOCIAL
-Welcome to my social world ✨
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VARUN SOCIAL</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:18px;background:#141426;
+ display:flex;justify-content:space-between;
+ align-items:center;position:sticky;top:0;
+ border-bottom:1px solid #292940;
+}
+.logo{font-size:23px;font-weight:bold;color:#b77aff}
+header span{font-size:22px}
+.container{max-width:600px;margin:auto;padding:15px}
+.profile{
+ background:#17172a;padding:20px;
+ border-radius:18px;text-align:center;
+}
+.avatar{
+ width:85px;height:85px;border-radius:50%;
+ background:linear-gradient(45deg,#743cff,#ff40a0);
+ display:grid;place-items:center;
+ font-size:35px;margin:auto;
+}
+.stats{display:flex;justify-content:space-around;margin-top:20px}
+.stats b{display:block;font-size:20px}
+button{
+ background:linear-gradient(45deg,#783cff,#d33baf);
+ color:white;border:0;padding:12px 18px;
+ border-radius:10px;font-weight:bold;
+ cursor:pointer;
+}
+.upload{
+ background:#17172a;padding:18px;
+ border-radius:15px;margin-top:18px;
+}
+input,textarea{
+ width:100%;padding:12px;margin:8px 0;
+ background:#25253a;color:white;
+ border:1px solid #41415c;border-radius:9px;
+}
+.post{
+ background:#17172a;margin-top:18px;
+ border-radius:15px;overflow:hidden;
+}
+.posthead{padding:14px;font-weight:bold}
+.post img,.post video{width:100%;display:block}
+.actions{padding:14px}
+.actions button{margin-right:8px}
+.caption{padding:0 14px 15px}
+nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#17172a;display:flex;
+ justify-content:space-around;padding:15px;
+}
+nav a{color:white;text-decoration:none;font-size:22px}
+main{padding-bottom:80px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">VARUN SOCIAL</div>
+ <span>♡　☰</span>
+</header>
+
+<main class="container">
+
+<section class="profile">
+ <div class="avatar">V</div>
+ <h2>VARUN SOCIAL</h2>
+ <p>Welcome to my social world ✨</p>
+ <div class="stats">
+  <div><b id="posts">0</b>Posts</div>
+  <div><b>0</b>Followers</div>
+  <div><b>0</b>Following</div>
+ </div>
+</section>
+
+<section class="upload">
+ <h3>＋ Create New Post</h3>
+ <input id="file" type="file" accept="image/*,video/*">
+ <textarea id="caption" placeholder="Write something..."></textarea>
+ <button onclick="addPost()">Share Post</button>
+</section>
+
+<div id="feed">
+ <div class="post">
+  <div class="posthead">🌟 VARUN SOCIAL</div>
+  <div class="caption">Welcome to VARUN SOCIAL MEDIA! ❤️</div>
+ </div>
+</div>
+
+</main>
+
+<nav>
+ <a href="#">⌂</a>
+ <a href="#feed">♡</a>
+ <a href="#" onclick="document.getElementById('file').click()">＋</a>
+ <a href="#">◎</a>
+ <a href="#">👤</a>
+</nav>
+
+<script>
+let count=0;
+
+function addPost(){
+ const file=document.getElementById('file').files[0];
+ const caption=document.getElementById('caption').value;
+
+ if(!file){
+  alert("Please select a photo or video!");
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const media=file.type.startsWith('video')
+ ? `<video src="${url}" controls></video>`
+ : `<img src="${url}" alt="Post">`;
+
+ const post=document.createElement('div');
+ post.className='post';
+ post.innerHTML=`
+ <div class="posthead">🌟 VARUN SOCIAL</div>
+ ${media}
+ <div class="actions">
+ <button onclick="likePost(this)">♡ Like</button>
+ <button onclick="commentPost()">Comment</button>
+ </div>
+ <div class="caption">${escapeText(caption)}</div>
+ `;
+
+ document.getElementById('feed').prepend(post);
+ count++;
+ document.getElementById('posts').textContent=count;
+ document.getElementById('file').value='';
+ document.getElementById('caption').value='';
+}
+
+function likePost(btn){
+ btn.textContent=btn.textContent.includes('♡')
+ ? '❤️ Liked' : '♡ Like';
+}
+
+function commentPost(){
+ const comment=prompt("Write your comment:");
+ if(comment) alert("Comment: "+comment);
+}
+
+function escapeText(text){
+ const div=document.createElement('div');
+ div.textContent=text;
+ return div.innerHTML;
+}
+</script>
+
+</body>
+</html>
